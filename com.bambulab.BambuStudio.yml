@@ -369,8 +369,8 @@ modules:
       # BambuStudio Source Archive
       - type: git
         url: https://github.com/bambulab/BambuStudio.git
-        tag: v02.09.02.64
-        commit: 672879c423810ca67c8af71f0c1bfe7c668673e4
+        tag: v02.09.02.62
+        commit: 23a33758933e712c6041e1f8f135f7d6b50004aa
 
       # https://github.com/bambulab/BambuStudio/pull/12988
       - type: patch
