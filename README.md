@@ -9,6 +9,7 @@ it fixes build problems.
 - Window Manager titlebar is visible in addition to app titlebar ([upstream issue](https://github.com/bambulab/BambuStudio/issues/3313))
 - Lack of Wayland support ([upstream issue](https://github.com/bambulab/BambuStudio/issues/2595))
 - Huge amount of GTK warnings on startup ([upstream issue](https://github.com/bambulab/BambuStudio/issues/3315))
+- Slow/stuttering Online Models (MakerWorld) browser ([upstream issue](https://github.com/bambulab/BambuStudio/issues/11435), [memory growth](https://github.com/bambulab/BambuStudio/issues/12599)) — WebKit DMA-BUF rendering is disabled by default while on X11 (override with `WEBKIT_DISABLE_DMABUF_RENDERER=0`); browsing MakerWorld in your regular browser and clicking "Open in Bambu Studio" also works cleanly
 
 # Reporting problems
 

@@ -1,7 +1,10 @@
 #!/usr/bin/env sh
 
-# Work-around https://gitlab.gnome.org/GNOME/gnome-build-meta/-/issues/754
-grep -q org.freedesktop.Platform.GL.nvidia /.flatpak-info && export WEBKIT_DISABLE_DMABUF_RENDERER=1
+# Work-around WebKitGTK DMA-BUF issues under GTK3/X11 across all GPUs
+# (https://gitlab.gnome.org/GNOME/gnome-build-meta/-/issues/754,
+#  https://github.com/bambulab/BambuStudio/issues/12599,
+#  https://bugs.webkit.org/show_bug.cgi?id=327909)
+export WEBKIT_DISABLE_DMABUF_RENDERER="${WEBKIT_DISABLE_DMABUF_RENDERER:-1}"
 
 # Work-around https://github.com/bambulab/BambuStudio/issues/3440
 export LC_ALL=C.UTF-8
