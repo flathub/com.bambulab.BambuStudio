@@ -372,6 +372,9 @@ modules:
         url: https://github.com/bambulab/BambuStudio.git
         tag: v02.09.02.65
         commit: 7aff212e8ab491fb29065973e65de5e5fe0918b8
+        x-checker-data:
+          type: git
+          tag-pattern: 'v([\\d.]+)$'
 
       # https://github.com/bambulab/BambuStudio/pull/12988
       - type: patch
