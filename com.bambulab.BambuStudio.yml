@@ -116,9 +116,10 @@ modules:
       - -DwxUSE_EXPAT=sys
       - -DwxUSE_GLCANVAS_EGL=OFF
     sources:
-      - type: archive
-        url: https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.9/wxWidgets-3.2.9.tar.bz2
-        sha256: fb90f9538bffd6a02edbf80037a0c14c2baf9f509feac8f76ab2a5e4321f112b
+      - type: git
+        url: https://github.com/wxWidgets/wxWidgets.git
+        tag: v3.2.12
+        commit: 3b7c7fc839093ad28146bd17555af2565c792c96
         x-checker-data:
           is-important: true
           type: git
