@@ -7,6 +7,8 @@ rename-icon: BambuStudio
 finish-args:
   - --share=ipc
   - --socket=x11
+  # The Agora SDK aborts during camera live view if it cannot initialize audio.
+  - --socket=pulseaudio
   - --share=network
   - --device=all
   - --filesystem=home
