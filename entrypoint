@@ -6,4 +6,13 @@ grep -q org.freedesktop.Platform.GL.nvidia /.flatpak-info && export WEBKIT_DISAB
 # Work-around https://github.com/bambulab/BambuStudio/issues/3440
 export LC_ALL=C.UTF-8
 
+# Work-around stale fontconfig cache after a runtime update, which leaves the
+# WebKitGTK Home page blank ("Failed to connect to server"):
+# https://github.com/flatpak/flatpak/issues/3191
+stamp="${XDG_CACHE_HOME:-$HOME/.cache}/bambu-studio-fc-runtime-commit"
+commit="$(sed -n 's/^runtime-commit=//p' /.flatpak-info 2>/dev/null)"
+if [ -n "$commit" ] && [ "$commit" != "$(cat "$stamp" 2>/dev/null)" ]; then
+  fc-cache -r >/dev/null 2>&1 && printf '%s\n' "$commit" > "$stamp"
+fi
+
 exec /app/bin/bambu-studio "$@"
